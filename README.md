@@ -48,11 +48,16 @@ The following classification models were implemented:
 
 ## Observations
 
-- XGBoost achieved the highest overall performance with the best accuracy and balanced precision-recall performance.
-- Logistic Regression performed surprisingly well and achieved the highest MCC score.
-- Random Forest achieved the highest AUC but performed poorly in recall due to class imbalance.
-- kNN performed poorly due to high dimensional feature space after one-hot encoding.
-- Naive Bayes showed moderate performance but struggled due to feature independence assumptions.
+## Observations on Model Performance
+
+| ML Model Name | Observation about Model Performance |
+|---------------|--------------------------------------|
+| Logistic Regression | Logistic Regression performed strongly with balanced performance across metrics. It achieved high recall (0.612), meaning it detected more fraud cases compared to most other models. It also obtained one of the highest MCC scores (0.422), indicating good overall classification quality despite class imbalance. |
+| Decision Tree | The Decision Tree showed moderate performance but slightly lower AUC (0.672) compared to Logistic Regression. It demonstrated reasonable accuracy but lower recall, suggesting some overfitting and weaker generalization capability. |
+| kNN | The k-Nearest Neighbors model performed poorly, particularly in detecting fraud cases (Recall = 0.102). This is likely due to the high dimensional feature space created after one-hot encoding, which negatively affects distance-based algorithms because of the curse of dimensionality. |
+| Naive Bayes | Naive Bayes achieved moderate recall but lower overall accuracy and MCC. Its assumption of feature independence and Gaussian distribution may not hold true for this dataset, which contains correlated financial and categorical features. |
+| Random Forest (Ensemble) | Random Forest achieved the highest AUC (0.831), indicating strong probability ranking capability. However, it performed poorly in recall at the default classification threshold, missing many fraud cases. This suggests that threshold tuning could improve its performance. |
+| XGBoost (Ensemble) | XGBoost delivered the best overall performance with the highest accuracy (0.795) and strong precision (0.595). It provided a balanced trade-off between precision and recall and achieved a high MCC score (0.420), making it the most reliable model for fraud detection in this dataset. |
 
 ---
 
